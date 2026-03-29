@@ -1,0 +1,217 @@
+/* Global */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+/* Main layout */
+.main {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar (Desktop) */
+.sidebar {
+  width: 250px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Chat area */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* 🔥 important */
+}
+
+/* Header */
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hamburger */
+.menu-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 2000;
+}
+
+/* Chat box */
+.chat-box {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* Messages */
+.message {
+  max-width: 60%;
+  background: #1e293b;
+  padding: 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.message.own {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  margin-left: auto;
+  color: black;
+}
+
+.message span {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+/* Input */
+.input-area {
+  display: flex;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.input-area input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  color: black;
+  background: white;
+}
+
+.input-area button {
+  margin-left: 10px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #22c55e;
+  color: black;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+  .main {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: #111;
+    transition: 0.3s;
+    z-index: 1000;
+    padding: 50px 20px 20px;
+    display: block;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .chat-area {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+  }
+
+  .message {
+    max-width: 80%;
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  /* 🔥 FIXED INPUT REMOVED */
+  .input-area {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: #0f172a;
+  }
+
+  .input-area input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    font-size: 14px;
+  }
+
+  .input-area button {
+    padding: 10px 15px;
+    border-radius: 50%;
+    background: #22c55e;
+    color: white;
+    border: none;
+  }
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.popup-box {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.popup-box input {
+  padding: 10px;
+  margin-top: 10px;
+  width: 100%;
+  color: black;
+  background: white;
+}
+
+.popup-box button {
+  margin-top: 10px;
+  padding: 10px;
+  width: 100%;
+  background: #22c55e;
+  border: none;
+}
+
+/* Desktop pe hide */
+@media (min-width: 769px) {
+  .menu-btn {
+    display: none;
+  }
+}
